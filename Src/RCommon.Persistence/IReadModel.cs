@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+namespace RCommon.Persistence;
 
-namespace RCommon.Persistence
-{
-    public interface IReadModel
-    {
-    }
-}
+/// <summary>
+/// Marker interface for read-model/projection types used in CQRS query-side repositories.
+/// Read models are optimized for querying and do not participate in domain event tracking.
+/// </summary>
+public interface IReadModel { }

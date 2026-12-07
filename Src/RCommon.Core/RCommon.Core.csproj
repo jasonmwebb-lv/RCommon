@@ -1,19 +1,54 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
     <RootNamespace>$(MSBuildProjectName.Replace(" ", "_").Replace(".Core", ""))</RootNamespace>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>RCommon.Core</Title>
+    <PackageProjectUrl>https://rcommon.com</PackageProjectUrl>
+    <PackageTags>RCommon; Core Utilities; Factory Patterns; Bootstapper;</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <Description>A cohesive set of infrastructure libraries for dotnet that utilizes abstractions for event handling, persistence, unit of work, mediator, distributed messaging, event bus, CQRS, email, and more</Description>
+    <RepositoryUrl>https://github.com/RCommon-Team/RCommon</RepositoryUrl>
+    <Company>RCommon</Company>
+    <Authors>Jason Webb</Authors>
+    <PackageIcon>RCommon-Icon.jpg</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
-	<ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
-		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.2" />
-		<PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftPackagesVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Options" Version="$(MicrosoftPackagesVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftPackagesVersion)" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftPackagesVersion)" />
 		<PackageReference Include="Nito.AsyncEx.Context" Version="5.1.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="README.md">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </Content>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="..\..\RCommon-Icon.jpg">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </None>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <ProjectReference Include="..\RCommon.Models\RCommon.Models.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <PackageReference Update="MinVer" Version="8.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <InternalsVisibleTo Include="RCommon.Core.Tests" />
+	</ItemGroup>
 </Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+
+    <!-- Container runtime harness (talks to Podman via DOCKER_HOST). -->
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
+
+    <!-- Postgres EF Core provider used by the AppDbContext under test. -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Examples.Messaging.MassTransit.NativeOutbox\Examples.Messaging.MassTransit.NativeOutbox.csproj" />
+  </ItemGroup>
+
+</Project>

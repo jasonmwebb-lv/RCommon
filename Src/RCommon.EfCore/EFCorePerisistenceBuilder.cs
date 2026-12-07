@@ -1,55 +1,22 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Threading.Tasks;
-using System.Xml.Linq;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using RCommon.Persistence;
-using RCommon.Persistence.Crud;
-using RCommon.Persistence.EFCore;
-using RCommon.Persistence.EFCore.Crud;
 
 namespace RCommon
 {
     /// <summary>
-    /// Implementation of <see cref="IEFCorePersistenceBuilder"/> for Entity Framework.
+    /// Obsolete, misspelled alias for <see cref="EFCorePersistenceBuilder"/>, kept as a thin
+    /// forwarding subclass so existing consumer code (e.g. <c>WithPersistence&lt;EFCorePerisistenceBuilder&gt;(...)</c>)
+    /// keeps compiling. New code should reference <see cref="EFCorePersistenceBuilder"/> directly.
     /// </summary>
-    public class EFCorePerisistenceBuilder : IEFCorePersistenceBuilder
+    [Obsolete("Use EFCorePersistenceBuilder instead. This name will be removed in a future major version.")]
+    public class EFCorePerisistenceBuilder : EFCorePersistenceBuilder
     {
-        private readonly IServiceCollection _services;
-
-        public EFCorePerisistenceBuilder(IServiceCollection services)
+        /// <summary>
+        /// Initializes a new instance of <see cref="EFCorePerisistenceBuilder"/>.
+        /// </summary>
+        /// <param name="services">The <see cref="IServiceCollection"/> to register services with.</param>
+        public EFCorePerisistenceBuilder(IServiceCollection services) : base(services)
         {
-            _services = services ?? throw new ArgumentNullException(nameof(services));
-
-            // EF Core Repository
-            services.AddTransient(typeof(IReadOnlyRepository<>), typeof(EFCoreRepository<>));
-            services.AddTransient(typeof(IWriteOnlyRepository<>), typeof(EFCoreRepository<>));
-            services.AddTransient(typeof(ILinqRepository<>), typeof(EFCoreRepository<>));
-            services.AddTransient(typeof(IGraphRepository<>), typeof(EFCoreRepository<>));
-        }
-
-        public IServiceCollection Services => _services;
-
-        public IEFCorePersistenceBuilder AddDbContext<TDbContext>(string dataStoreName, Action<DbContextOptionsBuilder>? options = null)
-            where TDbContext : RCommonDbContext
-        {
-            Guard.Against<UnsupportedDataStoreException>(dataStoreName.IsNullOrEmpty(), "You must set a name for the Data Store");
-
-            _services.TryAddTransient<IDataStoreFactory, DataStoreFactory>();
-            _services.Configure<DataStoreFactoryOptions>(options => options.Register<RCommonDbContext, TDbContext>(dataStoreName));
-            _services.AddDbContext<TDbContext>(options, ServiceLifetime.Scoped);
-
-            return this;
-        }
-
-        public IPersistenceBuilder SetDefaultDataStore(Action<DefaultDataStoreOptions> options)
-        {
-            _services.Configure(options);
-            return this;
         }
     }
 }

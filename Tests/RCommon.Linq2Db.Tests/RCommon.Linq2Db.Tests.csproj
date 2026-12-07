@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftPackagesVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="$(MicrosoftPackagesVersion)" />
+    <PackageReference Include="linq2db.SQLite" Version="6.6.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="$(MicrosoftPackagesVersion)" />
+    <!-- Override the native SQLite binary pulled transitively by Microsoft.Data.Sqlite. The 2.1.11 lib
+         ships a vulnerable SQLite (CVE-2025-6965, GHSA-2m69-gcr7-jv3q, requires SQLite >= 3.50.2).
+         The lib.e_sqlite3 version tracks the bundled SQLite version; 3.53.3 is patched. Only the native
+         binary is swapped; the managed SQLitePCLRaw.core stays put (SQLite's C ABI is backward-compatible). -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Src\RCommon.Linq2Db\RCommon.Linq2Db.csproj" />
+    <ProjectReference Include="..\RCommon.TestBase.XUnit\RCommon.TestBase.XUnit.csproj" />
+  </ItemGroup>
+
+</Project>

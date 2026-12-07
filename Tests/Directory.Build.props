@@ -1,0 +1,41 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)..\Directory.FrameworkVersions.props" />
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- RCommon.TestBase* are shared helper libraries, not runnable test projects. -->
+    <IsTestHelperProject Condition="$(MSBuildProjectName.StartsWith('RCommon.TestBase'))">true</IsTestHelperProject>
+  </PropertyGroup>
+
+  <!-- xunit v3 runs on Microsoft Testing Platform: test projects are executables, and
+       `dotnet test` uses MTP mode through the root global.json. -->
+  <PropertyGroup Condition="'$(IsTestHelperProject)' != 'true'">
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsTestHelperProject)' != 'true'">
+    <!-- XUnit Testing Framework -->
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+
+    <!-- Code Coverage. Settings live in Tests/testconfig.json; the coverlet command-line switch turns it on. -->
+    <PackageReference Include="coverlet.mtp" Version="10.1.1" />
+
+    <!-- Every test project gets <AssemblyName>.testconfig.json, which MTP reads for the coverlet settings. -->
+    <Content Include="$(MSBuildThisFileDirectory)testconfig.json" Link="$(AssemblyName).testconfig.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mocking -->
+    <PackageReference Include="Moq" Version="4.21.0" />
+
+    <!-- Test Data Generation -->
+    <PackageReference Include="Bogus" Version="35.6.5" />
+
+    <!-- Assertions: AwesomeAssertions is the Apache-2.0 community fork of FluentAssertions.
+         Its namespace is AwesomeAssertions from 8.x on. Stay off FluentAssertions 8.x+, which
+         switched to the Xceed commercial license. -->
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+  </ItemGroup>
+</Project>

@@ -1,13 +1,26 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-	  <TargetFrameworks>net8.0;</TargetFrameworks>
+	  <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <Title>RCommon.MediatR</Title>
+	  <PackageProjectUrl>https://rcommon.com</PackageProjectUrl>
+	  <PackageTags>RCommon; MediatR; Mediator Pattern</PackageTags>
+	  <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+	  <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+	  <Description>A cohesive set of infrastructure libraries for dotnet that utilizes abstractions for event handling, persistence, unit of work, mediator, distributed messaging, event bus, CQRS, email, and more</Description>
+	  <RepositoryUrl>https://github.com/RCommon-Team/RCommon</RepositoryUrl>
+	  <Company>RCommon</Company>
+	  <Authors>Jason Webb</Authors>
+	  <PackageIcon>RCommon-Icon.jpg</PackageIcon>
+	  <PackageReadmeFile>README.md</PackageReadmeFile>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MediatR" Version="12.4.1" />
+    <!-- Pinned to last Apache-2.0 release. MediatR v13.0+ is dual-licensed RPL-1.5/commercial (Lucky Penny). -->
+    <PackageReference Include="MediatR" Version="[12.5.0,13.0.0)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -16,5 +29,23 @@
     <ProjectReference Include="..\RCommon.Mediator\RCommon.Mediator.csproj" />
     <ProjectReference Include="..\RCommon.Persistence\RCommon.Persistence.csproj" />
   </ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\RCommon-Icon.jpg">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="README.md">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Update="MinVer" Version="8.0.0" />
+	</ItemGroup>
 
 </Project>
